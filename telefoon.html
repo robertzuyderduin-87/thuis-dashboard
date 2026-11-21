@@ -1676,13 +1676,16 @@ function vlState(){if(!LV.ok)return {k:'?',t:'Niet gekoppeld aan Homey',c:'#9999
 async function hsRun(code,arg){const C='homey:app:com.athom.homeyscript',K='runCodeWithArgReturnsString_v2';
   for(const t of [C+'/'+C+':'+K,C+'/'+K]){const r=await fetch(lvBase()+'/api/manager/flow/flowcardaction/'+t+'/run',{method:'POST',headers:lvH(),body:JSON.stringify({args:{code,argument:arg||''}})});
     if(r.ok){const j=await r.json().catch(()=>({}));return j&&j.returnTokens?j.returnTokens.string:null}if(r.status!==404)throw new Error('fout '+r.status)}return null}
-const VL_JS=`const A=JSON.parse(args[0]||'{}');const L='6ecab0f4-e914-4181-b2b5-468abf551e04',V='92cb3dc9-48be-427f-a02d-c4743058527b',FO='a9f161ee-b541-4cd0-9f18-dc4892d23642',FG='deafda52-3e06-441d-a483-8e88387b047b';
+const VL_JS=`const A=JSON.parse(args[0]||'{}');const L='6ecab0f4-e914-4181-b2b5-468abf551e04',V='92cb3dc9-48be-427f-a02d-c4743058527b',AF='591f3060-dc5a-4a13-8a28-0cc1e1a1f52a',KO='77777777-1111-4111-8111-000000000011',KG='77777777-1111-4111-8111-000000000021',FO='a9f161ee-b541-4cd0-9f18-dc4892d23642',FG='deafda52-3e06-441d-a483-8e88387b047b';
 const set=(c,v)=>Homey.devices.setCapabilityValue({deviceId:L,capabilityId:c,value:v});
 const C={rood:[0,0.25],oranje:[0.083,0.5],groen:[0.333,0.75]};
 if(C[A.a]){await set('onoff',true);try{await set('light_mode','color')}catch(e){}await set('light_hue',C[A.a][0]);await set('light_saturation',1);await set('dim',C[A.a][1]);await Homey.logic.updateVariable({id:V,variable:{value:A.a==='rood'}})}
 if(A.a==='uit'){await set('onoff',false);await Homey.logic.updateVariable({id:V,variable:{value:false}})}
-if(A.a==='tijd'){for(const [id,t] of [[FO,A.o],[FG,A.g]]){if(!/^\\d\\d:\\d\\d$/.test(t||''))continue;const f=await Homey.flow.getFlow({id});
-  await Homey.flow.updateFlow({id,flow:{name:f.name.replace(/\\d\\d:\\d\\d/,t),trigger:Object.assign({},f.trigger,{args:Object.assign({},f.trigger.args,{time:t})})}})}}
+const ok=t=>/^\\d\\d:\\d\\d$/.test(t||'');let af=null;try{af=await Homey.flow.getAdvancedFlow({id:AF})}catch(e){}const hasAf=()=>af&&af.cards&&af.cards[KO]&&af.cards[KG];
+if(A.a==='tijd'){if(hasAf()){const cards=af.cards;if(ok(A.o))cards[KO].args.time=A.o;if(ok(A.g))cards[KG].args.time=A.g;await Homey.flow.updateAdvancedFlow({id:AF,advancedflow:{cards}});af=await Homey.flow.getAdvancedFlow({id:AF})}
+  else{for(const [id,t] of [[FO,A.o],[FG,A.g]]){if(!ok(t))continue;const f=await Homey.flow.getFlow({id});
+    await Homey.flow.updateFlow({id,flow:{name:f.name.replace(/\\d\\d:\\d\\d/,t),trigger:Object.assign({},f.trigger,{args:Object.assign({},f.trigger.args,{time:t})})}})}}}
+if(hasAf())return JSON.stringify({o:af.cards[KO].args.time,g:af.cards[KG].args.time});
 const fo=await Homey.flow.getFlow({id:FO}),fg=await Homey.flow.getFlow({id:FG});
 return JSON.stringify({o:fo.trigger.args.time,g:fg.trigger.args.time});`;
 const vlP=document.createElement('div');vlP.id='vlp';vlP.hidden=true;document.body.appendChild(vlP);vlP.onclick=e=>{if(e.target===vlP)vlP.hidden=true};
