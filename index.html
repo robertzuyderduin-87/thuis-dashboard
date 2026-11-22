@@ -2221,4 +2221,7 @@ setInterval(async()=>{if(!LV.ok||document.hidden||DB.busy)return;DB.busy=1;
 // ===================== FOTOSHOW: open vensters eerst sluiten (het Sonos-venster bleef er anders bovenop staan) =====================
 {const _xs=xaStart;xaStart=function(){if(XA.on)return;['sonall','mupick','henk','vlp','xaag'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
   try{if(typeof vlP!=='undefined')vlP._dirty=false}catch(e){}return _xs.apply(this,arguments)}}
+
+// ===================== FOTOSHOW: fotolijst elk half uur verversen (nieuwe foto's in de Drive-map komen er dan vanzelf bij) =====================
+setInterval(()=>{try{if(!XA.on){XA.ids=[];XA.idx=0}}catch(e){}},30*60e3);
 </script></body></html>
