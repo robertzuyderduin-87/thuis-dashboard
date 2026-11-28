@@ -122,7 +122,7 @@ flat(120,120,7,-6,grassT(),3.5,-.085).userData.weiland=1;
 // front: front garden 497 deep, then sidewalk and road; side street along the annex
 flat(120,2.2,7,6.07,payT('#8b887f'),1.6,-.175).userData.street='stoep';flat(120,6,7,10.17,payT('#8e5b4c'),1.6,-.2).userData.street='weg';
 flat(2.6,25.4,XR+1.3,-6.5,payT('#8b887f'),1.6,-.174).userData.street='stoepz';flat(5,120,XR+5.1,-6,payT('#8e5b4c'),1.6,-.201).userData.street='weg';
-flat(1.1,4.97,4.9,2.485,payT('#9a7a6a'),1.4,-.06).userData.room='Voortuin';flat(3.85,.9,.5+1.925,.9,payT('#9a7a6a'),1.4,-.065).userData.room='Voortuin';
+flat(1.28,4.97,4.81,2.485,payT('#9a7a6a'),1.4,-.06).userData.room='Voortuin';flat(4.3,.9,2.2,.9,payT('#9a7a6a'),1.4,-.065).userData.room='Voortuin';flat(HX-5.45,.7,(5.45+HX)/2,.35,payT('#9a7a6a'),1.4,-.065).userData.room='Voortuin';   // strook tot aan het hek + stukje rechts van de deur
 flat(XR-HX,3.4,(HX+XR)/2,ZA+1.7,payT('#45484b'),1.2,-.065).userData.room='Zijtuin';
 flat(HX,11.12,HX/2,-HD-5.56,payT('#7d5646'),1.4,-.05).userData.room='Tuin';
 // ---- glass, labels, frames ----
@@ -162,9 +162,15 @@ function kk(q,m,w,h){
   m(.09,h,.08,.305,0,0,WH);
   m(.84,1.9,.04,.78,-.2,.02,DC);m(.84,.04,.05,.78,.76,.025,DC);m(.04,.14,.05,.46,-.2,.05,BK);
   g2(.84,.36,.78,.95);
-  box(q,1.51,1.10,.26,-.495,-.66,-.035,BR);
-  g2(1.46,1.26,-.47,.52);m(.04,1.26,.08,-.15,.52,0,WH);
+  box(q,1.515,1.10,.26,-.4975,-.66,-.035,BR);
+  g2(1.46,1.26,-.47,.52);
+  m(1.46,.055,.08,-.47,-.0825,0,WH);   // witte onderdorpel onder het raam
   m(1.5,.04,.2,-.495,-.13,.07,SL)}
+// K2: twee openslaande deuren, antraciet geschilderd, glas erin
+function k2(q,m,w,h){const f=.06,gw=w-2*f,gh=h-2*f,AN=M(0x33383d,{roughness:.5}),lw=gw/2-.004,b=.09;
+  [-1,1].forEach(sd=>{const cx=sd*gw/4;
+    m(lw,b,.06,cx,gh/2-b/2,.02,AN);m(lw,b*1.6,.06,cx,-gh/2+b*.8,.02,AN);m(b,gh,.06,cx-lw/2+b/2,0,.02,AN);m(b,gh,.06,cx+lw/2-b/2,0,.02,AN);
+    m(.03,.16,.05,sd*.07,-.05,.06,BK)})}
 // reveal colours per room
 const RVS=M(0xc5cbb3,{roughness:.9}),RVB=M(0xa0735c,{roughness:.9}),RVW=M(0xebe8e2,{roughness:.9}),SLB=M(0x1f2124,{roughness:.45});
 // opening spec: s = distance along the wall from its start, y0/y1 absolute heights
@@ -389,7 +395,7 @@ wall(E,[XO,-HD],[XO,ZO],[1,0],G0,OT,BR,[OP(E,0,2.5,0,2.42,'kantoor',{door:1,nogl
 wall(E,[XO,ZO],[HX,ZO],[0,1],G0,OT,BR,[OP(E,0,1.79,1.10,2.42,'kantoor',{mull:-.3,f:.05,rv:RVW,sm:RVW},'K7.1')]);
 wall(E,[HX,-HD],[HX,ZO],[-1,0],G0,OT,BR);
 box(E,OW-.2,.06,OD-.2,XO+OW/2,-.03,-HD-OD/2,FL).userData.room='Kantoor';
-box(E,.10,1.32,.10,XO+.05,1.76,ZO+.05,WH);
+box(E,.10,1.32,.10,XO+.105,1.76,ZO+.105,WH);
 // office roof: fascia 242-287 (45 high), same top as the annex; 15 cm overhang above K7 and K7.1, 2 spots above K7
 ROF.push(box(E,OW,.32,OD,XO+OW/2,OT+.16,-HD-OD/2,RM));
 box(E,.08,.45,OD+.15,XO-.19,2.645,-HD-(OD+.15)/2,DK);box(E,OW+.23,.45,.08,(XO-.23+HX)/2,2.645,ZO-.19,DK);
@@ -439,10 +445,10 @@ box(E,.15,.02,OD+.15,XO-.075,2.43,-HD-(OD+.15)/2,WH);box(E,OW,.02,.15,XO+OW/2,2.
   zb2(.84,.85,xl+.03,1.95,-9.375,Math.PI/2);zb2(.84,.36,xl+.03,2.2,-8.025,Math.PI/2);zb2(.74,.65,4.47,2.05,zb+.03,0);zb2(.74,.65,5.24,2.05,zb+.03,0);
 }
 // ---- annex: kitchen and dining room in front, garage behind ----
-wall(E,[HX,ZA],[XR,ZA],[0,-1],G0,AT,BR,[OP(E,2.45,1.95,0,2.17,'uitbouw',{door:1,mull:0,rv:RVS},'K2')]);
+wall(E,[HX,ZA],[XR,ZA],[0,-1],G0,AT,BR,[OP(E,2.45,1.95,-.07,2.17,'uitbouw',{door:1,rv:RVS,custom:k2},'K2')]);
 wall(E,[XR,ZA],[XR,ZR],[-1,0],G0,AT,BR,[OP(E,2.035,2.60,.58,2.18,'uitbouw',{mull:.55,rv:RVS,sm:SLB},'K1'),OP(E,8.695-.27-2.35,2.35,-.13,2.52,'garage',{door:1,rc:.15,tr:.38,seam:1},'K9')]);
-wall(E,[HX,ZR],[XR,ZR],[0,1],G0,AT,BR);
-wall(E,[HX,ZO],[HX,ZR],[1,0],G0,AT,CL,[OP(E,(ZO-ZR)-1.53-.85,.85,-.13,1.92,'garage',{door:1,fm:DC,tr:.5,leafm:DC},'K8')]);
+wall(E,[HX+.26,ZR],[XR,ZR],[0,1],G0,AT,BR);
+wall(E,[HX,ZO],[HX,ZR],[1,0],G0,AT,CL,[OP(E,1.53,.85,-.13,1.92,'garage',{door:1,tr:.5,leafm:DC},'K8')]);
 {const n0=E.children.length;wall(E,[HX,ZA-5.535],[XR,ZA-5.535],[0,1],-.13,AT,WH,[],.075);E.children.slice(n0).forEach(m=>{m.userData.trim=XR-HX})}
 box(E,XR-HX-.26,.06,5.275,(HX+XR-.26)/2,-.03,ZA-.26-5.275/2,FL).userData.room='Keuken';
 box(E,XR-HX-.26,.06,2.9,(HX+XR-.26)/2,-.16,ZR+.26+1.45,M(0x8f8f8a)).userData.room='Garage';
@@ -550,7 +556,7 @@ const spot=(g,x,y,z,k)=>{const s=new T.Mesh(new T.CylinderGeometry(.05,.05,.02,1
 box(E,1.76,.27,.57,5.02,2.355,.285,DK);
 [4.62,5.42].forEach(x=>spot(E,x,2.21,.3,'luifel'));
 // door mat and house number 204
-box(E,.9,.02,.55,4.7,.04,.4,BK);
+box(E,.9,.02,.55,4.68,-.05,.31,BK);   // deurmat midden voor de voordeur
 {const c=document.createElement('canvas');c.width=256;c.height=120;const g=c.getContext('2d');g.fillStyle='#1a1d21';g.font='bold 100px "Avenir Next",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('204',128,64);const n=new T.Mesh(new T.PlaneGeometry(.28,.13),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true}));n.position.set(3.93,1.72,.012);E.add(n)}
 // camera front (above the lintel of K4) and camera garage (right reveal of K9)
 const dome=(x,y,z,r)=>{const d=new T.Mesh(new T.SphereGeometry(r,14,10),BK);d.position.set(x,y,z);d.castShadow=true;E.add(d)};
@@ -588,22 +594,26 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
   const shape=pts=>{const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],HD+p[1]):s.moveTo(p[0],HD+p[1]));return s};
   const arc=(cx,cd,r,a0,a1,n=10)=>{const o=[];for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;o.push([cx+r*Math.cos(a),cd+r*Math.sin(a)])}return o};
   const lay=(geo,mat,y)=>{const m=new T.Mesh(geo,mat);m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;E.add(m);return m};
-  // lawn with a rounded corner towards the terrace
+  // lawn: het straatpad loopt in een boog om de cortenstaal bak heen naar K8, ronde hoek bij het speelhuisje
   const gt=grassT();gt.repeat.set(1/3.5,1/3.5);
-  lay(new T.ShapeGeometry(shape([[HX,4.0],...arc(3.4,5.2,1.2,-Math.PI/2,-Math.PI),[2.2,8.2],[HX,8.2]])),M(0xffffff,{map:gt,roughness:.95}),-.045).userData.room='Tuin';
+  const cr=(p,n=6)=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)))}}o.push(p[p.length-1]);return o};   // vloeiende ronde lijnen
+  const LAWN=[[HX,8.2],[2.8,8.2],...arc(2.8,7.7,.5,Math.PI/2,Math.PI,8),...cr([[2.3,7.7],[2.3,6.85],[2.6,6.45],[2.95,6.05],[3.25,5.55],[3.6,5.08],[4.1,4.82],[4.8,4.76],[5.5,4.82],[HX,4.9]],8)];
+  lay(new T.ShapeGeometry(shape(LAWN)),M(0xffffff,{map:gt,roughness:.95}),-.045).userData.room='Tuin';
   // planting beds with corten edging: round bed with the young tree, bed along the office
   const bed=(x,d,r)=>{lay(new T.CircleGeometry(r,36),SL0,-.044).position.set(x,-.044,gz(d));lay(new T.RingGeometry(r-.03,r,36),COR,-.03).position.set(x,-.03,gz(d))};
-  bed(1.5,3.3,.85);
-  lay(new T.ShapeGeometry(shape([[HX,2.55],[3.85,2.55],...arc(4.45,2.8,.6,Math.PI,Math.PI/2),[HX,3.4]])),SL0,-.044);
-  const tr=new T.Mesh(new T.CylinderGeometry(.035,.06,3.2,8),PB);tr.position.set(1.5,1.55,gz(3.3));tr.castShadow=true;E.add(tr);
-  const SB=[[1.5,2.9,gz(3.3),.6,1.14,.6]];
+  {const BP=[[0,0],[.35,0],...cr([[.35,1.85],[.55,2.3],[1.4,2.42],[2.3,2.5],[2.66,3.0],[2.62,3.7],[2.3,4.45],[1.8,5.1],[1.2,5.65],[.9,6.2],[.78,6.75]],8),[0,6.75]];   // border langs de schutting, pad loopt er schuin langs naar de containers
+   lay(new T.ShapeGeometry(shape(BP)),SL0,-.044);
+   for(let i=2;i<BP.length-1;i++){const [x0,d0]=BP[i-1],[x1,d1]=BP[i],L=Math.hypot(x1-x0,d1-d0);if(L<.01)continue;
+     const r=box(E,.025,.13,L+.02,(x0+x1)/2,.0,gz((d0+d1)/2),COR);r.rotation.y=Math.atan2(x1-x0,-(d1-d0))}}   // cortenstaal rand
+  const tr=new T.Mesh(new T.CylinderGeometry(.035,.06,3.2,8),PB);tr.position.set(1.95,1.55,gz(2.75));tr.castShadow=true;E.add(tr);
+  const SB=[[1.95,2.9,gz(2.75),.6,1.14,.6]];
   // fence 200 along the left boundary, dark pergola beams on top
   box(E,.04,2.05,11.12,-.02,.975,gz(5.56),FN);
   [.4,3.4,6.4,9.4].forEach(d=>box(E,.07,2.45,.07,.06,1.175,gz(d),PB));
   box(E,.06,.12,11.12,.06,2.34,gz(5.56),PB);
   for(let d=.3;d<11;d+=.5)box(E,.5,.06,.06,.06,2.43,gz(d),PB);
   const bush=(x,d,r,sy)=>SB.push([x,r*sy*.8,gz(d),r,r*sy,r]);
-  bush(.4,5.9,.55,1.6);bush(.35,1.0,.45,1.3);bush(5.7,3.0,.4,1.1);shrubs(SB);
+  bush(.42,4.55,.55,1.6);bush(.35,1.0,.45,1.3);shrubs(SB);   // bolletje in de hoek bij K7.1 is nu het olijfboompje in de plantenbak
   // two ground spots 20 cm from the fence, 330 and 510 from K5, aimed up at the fence and the climber
   [3.3,5.1].forEach(d=>{const p=new T.Mesh(new T.CylinderGeometry(.04,.05,.12,10),BK);p.position.set(.2,0,gz(d));p.rotation.z=.45;E.add(p);
     const g=new T.Mesh(new T.CircleGeometry(.035,12),gm('grondspots'));g.position.set(.175,.06,gz(d));g.lookAt(-.5,1.5,gz(d));E.add(g)});
@@ -611,14 +621,21 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
   box(E,.6,.03,.6,.75,.7,gz(1.9),PB);box(E,.04,.7,.04,.75,.35,gz(1.9),BK);
   [1.4,2.4].forEach(d=>{box(E,.4,.03,.4,.75,.44,gz(d),PB);box(E,.4,.4,.03,.75,.64,gz(d)+(d<1.9?.2:-.2),PB)});
   // sand box with gable roof
-  {const sx=1.1,sd=5.05;box(E,1.5,.14,1.5,sx,.02,gz(sd),SG);box(E,1.4,.02,1.4,sx,.07,gz(sd),M(0xd8c79e));
-   [[-.68,-.68],[.68,-.68],[-.68,.68],[.68,.68]].forEach(([a,b])=>box(E,.07,1.3,.07,sx+a,.6,gz(sd)+b,SG));
-   [-1,1].forEach(s=>{const r=box(E,.95,.03,1.8,sx+s*.4,1.45,gz(sd),SG);r.rotation.z=-s*.6});}
-  // planter against the garage cladding, left of K8
-  box(E,.45,.95,1.9,HX-.25,.45,gz(4.9),FN);box(E,.5,.03,1.95,HX-.25,.94,gz(4.9),GY);box(E,.4,.02,1.85,HX-.25,.93,gz(4.9),GR);
+  {const sx=1.15,sd=3.95,zb=new T.Group();zb.position.set(sx,0,gz(sd));zb.rotation.y=-.6;E.add(zb);   // zandbak, iets schuin zoals in het echt
+   box(zb,1.5,.14,1.5,0,.02,0,SG);box(zb,1.4,.02,1.4,0,.07,0,M(0xd8c79e));
+   [[-.68,-.68],[.68,-.68],[-.68,.68],[.68,.68]].forEach(([a,b])=>box(zb,.07,1.3,.07,a,.6,b,SG));
+   [-1,1].forEach(s=>{const r=box(zb,.95,.03,1.8,s*.4,1.45,0,SG);r.rotation.z=-s*.6});}
+  // plantenbak + olijfboompje in de hoek tussen de garage en het kantoor
+  {const z0=ZO-2.38-.80,z1=gz(8.2)-.05,L=z0-z1,zc=(z0+z1)/2;   // witte plantenbak: 80 cm links van K8 tot aan de veranda
+   box(E,.45,.95,L,HX-.25,.45,zc,FN);box(E,.5,.03,L+.05,HX-.25,.94,zc,GY);box(E,.4,.02,L-.05,HX-.25,.93,zc,GR)}
+  {const CT=M(0x7a3f1d,{roughness:.8,metalness:.25}),GRD=M(0x4a3626,{roughness:1});   // getrapte cortenstaal plantenbak in de hoek bij K7.1
+   [[2.30,1.30,.14],[1.70,.95,.26],[1.10,.60,.38]].forEach(([ax,bz,h])=>{const rand=new T.Mesh(new T.CylinderGeometry(1,1,h,36,1,true,Math.PI,Math.PI/2),M(0x7a3f1d,{roughness:.8,metalness:.25,side:T.DoubleSide}));
+     rand.scale.set(ax,1,bz);rand.position.set(HX-.005,-.05+h/2,ZO-.005);rand.castShadow=true;E.add(rand);const top=new T.Mesh(new T.CylinderGeometry(.995,.995,.02,36,1,false,Math.PI,Math.PI/2),GRD);top.scale.set(ax,1,bz);top.position.set(HX-.005,-.05+h-.015,ZO-.005);E.add(top)});
+   const ob=new T.Group();ob.position.set(HX-.35,.33,ZO-.35);E.add(ob);box(ob,.07,1.0,.07,0,.5,0,M(0xd6cfc2));
+   [[0,1.35,0,.42],[.12,1.6,.05,.3],[-.1,1.55,-.08,.3]].forEach(([x,y,z,r])=>{const k=new T.Mesh(new T.IcosahedronGeometry(r,1),M(0x56653e,{roughness:1,flatShading:true}));k.position.set(x,y,z);k.castShadow=true;ob.add(k)})}
   // deck 581 x 290 from 820, with the curved tongue in front of the bins
   const dt=deckT();dt.repeat.set(1/1.3,1/1.3);
-  const dk=new T.Mesh(new T.ExtrudeGeometry(shape([[0,6.5],...arc(1.3,7.5,1.0,-Math.PI/2,0),[2.3,8.2],[5.81,8.2],[5.81,11.12],[0,11.12]]),{depth:.1,bevelEnabled:false}),M(0xffffff,{map:dt,roughness:.55}));
+  const dk=new T.Mesh(new T.ExtrudeGeometry(shape([[0,6.5],...arc(1.3,7.5,1.0,-Math.PI/2,0),...arc(2.8,7.7,.5,Math.PI,Math.PI/2,8),[5.81,8.2],[5.81,11.12],[0,11.12]]),{depth:.1,bevelEnabled:false}),M(0xffffff,{map:dt,roughness:.55}));
   dk.rotation.x=-Math.PI/2;dk.position.y=VB-.1;dk.receiveShadow=true;dk.userData.room='Veranda';E.add(dk);
   // bin store for three containers along the fence
   box(E,.8,1.25,2.1,.42,VB+.625,gz(7.8),FN);box(E,.86,.04,2.16,.42,VB+1.27,gz(7.8),SG);
@@ -665,12 +682,19 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
    for(let z=.6;z<4.8;z+=.145)pl(.03,z,0);
    box(E,4.3,.06,.04,2.15,.22,4.82,WG);box(E,HX-5.45,.06,.04,(5.45+HX)/2,.22,4.82,WG);box(E,.04,.06,4.2,.06,.22,2.7,WG)}
   flat(3.4,2.75,2.3,2.725,grassT(),3.5,-.075).userData.room='Voortuin';
-  lay(4.2,.42,2.23,.24,-.074,SL0);box(E,4.2,.12,.03,2.23,-.02,.45,COR);
+  lay(4.04,.45,2.15,.225,-.074,SL0);box(E,4.04,.12,.03,2.15,-.02,.45,COR);box(E,.03,.12,.45,4.155,-.02,.225,COR);   // kopse kant dicht tot de gevel
   [[.8,.25,.3,1],[1.9,.25,.35,1],[3.4,.25,.3,1.1]].forEach(a=>bush(...a,-.08));
-  lay(.6,3.6,.3,2.5,-.074,SL0);bush(.35,2.0,.55,1.3,-.08);bush(.4,3.4,.5,1.2,-.08);
+  lay(.6,2.75,.3,2.725,-.074,SL0);bush(.35,2.0,.55,1.3,-.08);bush(.4,3.4,.5,1.2,-.08);
   lay(4.3,.5,2.15,4.35,-.074,SL0);bush(2.8,4.3,.8,1.1,-.08);
   tree(3.7,2.9,.04,1.6,.5,1.7);
-  lay(.6,3.8,5.75,2.6,-.074,SL0);box(E,.03,.12,3.8,5.45,-.02,2.6,COR);bush(5.75,1.4,.35,1,-.08);bush(5.8,3.2,.3,1.2,-.08);shrubs(FB);
+  {const g0=1.75,g1=2.75;   // paadje naar het tuinpoortje: border rechts in twee stukken
+   lay(HX-5.45,g0-.7,(5.45+HX)/2,(.7+g0)/2,-.074,SL0);lay(HX-5.45,4.5-g1,(5.45+HX)/2,(g1+4.5)/2,-.074,SL0);
+   box(E,.03,.12,g0-.7,5.45,-.02,(.7+g0)/2,COR);box(E,.03,.12,4.5-g1,5.45,-.02,(g1+4.5)/2,COR);
+   [g0,g1].forEach(z=>box(E,HX-5.45,.12,.03,(5.45+HX)/2,-.02,z,COR));box(E,HX-5.45,.12,.03,(5.45+HX)/2,-.02,.7,COR);
+   flat(HX-5.45,g1-g0,(5.45+HX)/2,(g0+g1)/2,payT('#9a7a6a'),1.4,-.065).userData.room='Voortuin';
+   [g0,g1].forEach(z=>box(E,.09,1.3,.09,HX+.03,.58,z,TK));   // palen van het poortje
+   [.38,1.0].forEach(y=>box(E,.012,.05,.75,HX-.002,y,g0+.42,BK));box(E,.02,.03,.13,HX-.02,.82,g1-.12,BK);box(E,.015,.08,.03,HX-.01,.75,g1-.12,BK)}   // scharnieren en klink
+  bush(5.75,1.4,.35,1,-.08);bush(5.8,3.2,.3,1.2,-.08);shrubs(FB);
   // the kids bike (black with green), parked under K4 against the planter
   {const bk2=new T.Group(),FB=M(0x16191b,{roughness:.5}),FG=M(0x8bd23f,{roughness:.4}),wr=.23,y0=-.065;
    const wh=x=>{const t=new T.Mesh(new T.TorusGeometry(wr,.028,8,24),FB);t.position.set(x,y0+wr,0);bk2.add(t);
@@ -692,10 +716,10 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
   const sec=(r0,r1,mat,y)=>{const m=new T.Mesh(new T.RingGeometry(r0,r1,40,1,-Math.PI/2,Math.PI/2),mat);m.rotation.x=-Math.PI/2;m.position.set(HX,y,AZ);m.receiveShadow=true;E.add(m);return m};
   {const gt2=grassT();gt2.repeat.set(1.4,1.4);sec(.001,AR-.55,M(0xffffff,{map:gt2,roughness:.95}),-.07).userData.room='Zijtuin'}
   flat(XR-HX-.5,.3,HX+(XR-HX-.5)/2,-.675,grassT(),3.5,-.07).userData.room='Zijtuin';
-  sec(AR-.55,AR,SL0,-.069);lay(.5,.3,XR-.25,-.675,-.069,SL0);lay(.6,4.9,HX+.3,1.65,-.068,SL0);
+  sec(AR-.55,AR,SL0,-.069);lay(.5,.3,XR-.25,-.675,-.069,SL0);lay(.6,2.55,HX+.3,.475,-.068,SL0);lay(.6,1.35,HX+.3,3.425,-.068,SL0);flat(.64,1.0,HX+.32,2.25,grassT(),3.5,-.069).userData.room='Zijtuin';   // gras loopt door tot het poortje
   for(let i=0;i<24;i++){const f0=i/24*Math.PI/2,f1=(i+1)/24*Math.PI/2,[x0,z0]=ap(AR-.55,f0),[x1,z1]=ap(AR-.55,f1);
     const b=box(E,Math.hypot(x1-x0,z1-z0)+.01,.15,.1,(x0+x1)/2,.01,(z0+z1)/2,BRK);b.rotation.y=-Math.atan2(z1-z0,x1-x0)}
-  for(let z=-.6;z<4;z+=.32){const s=new T.Mesh(new T.SphereGeometry(.09,6,5),ST);s.scale.y=.6;s.position.set(HX+.62,-.03,z);E.add(s)}
+  for(let z=-.6;z<4;z+=.32){if(z>1.65&&z<2.85)continue;const s=new T.Mesh(new T.SphereGeometry(.09,6,5),ST);s.scale.y=.6;s.position.set(HX+.62,-.03,z);E.add(s)}
   // silver birch (ruwe berk), ~13 m: dark furrowed foot, white bark with black marks higher up, ascending limbs, hanging twigs, airy yellow autumn crown
   {const wT=cv(64,128,(g,w,h)=>{g.fillStyle='#e6e1d6';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.fillStyle=`rgba(25,22,20,${.5+rnd()*.4})`;g.fillRect(rnd()*w,rnd()*h,3+rnd()*14,1+rnd()*2)}for(let i=0;i<8;i++){g.fillStyle='rgba(40,35,30,.6)';g.beginPath();g.ellipse(rnd()*w,rnd()*h,3+rnd()*5,6+rnd()*10,0,0,7);g.fill()}});wT.repeat.set(1.5,2);
    const WBM=M(0xffffff,{map:wT,roughness:.8}),bT=cv(64,128,(g,w,h)=>{g.fillStyle='#3b2c22';g.fillRect(0,0,w,h);for(let i=0;i<40;i++){g.fillStyle=rnd()<.5?'rgba(15,10,8,.7)':'rgba(130,108,90,.35)';g.fillRect(rnd()*w,0,1+rnd()*3,h)}for(let i=0;i<60;i++){g.fillStyle='rgba(10,8,6,.5)';g.fillRect(rnd()*w,rnd()*h,4+rnd()*6,1)}});bT.repeat.set(2,2.5);
@@ -705,7 +729,9 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
    const segW=(a,b,r0,r1,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),c=new T.Mesh(new T.CylinderGeometry(r1,r0,A.distanceTo(B),10),m);c.position.copy(A).add(B).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());c.castShadow=true;E.add(c)};
    const t3=[tx+.1,7.5,tz-.2],t4=[tx+.15,12.8,tz-.25];
    seg(t0,t1,.27,.23);seg(t1,[tx+.08,3.4,tz-.1],.23,.2);
-   segW([tx+.08,3.4,tz-.1],t3,.2,.14,WBM);segW(t3,t4,.14,.04,WBM);
+   segW([tx+.08,3.3,tz-.1],t3,.205,.14,WBM);segW(t3,t4,.14,.04,WBM);
+   // naden tussen de stukken stam dichtmaken (geen 'zaagsnede' meer)
+   [[t1,.232,BKM],[[tx+.08,3.4,tz-.1],.205,WBM],[t3,.142,WBM]].forEach(([p,r,m])=>{const j=new T.Mesh(new T.SphereGeometry(r,12,8),m);j.position.set(...p);j.castShadow=true;E.add(j)});
    const tips=[];
    for(let i=0;i<12;i++){const y=4.6+i*.62,a=i*2.4+rnd()*.5,L=(1.6+rnd()*1.6)*(1-(y-4.6)/12),up=.75+rnd()*.35;
      let ex=tx+Math.cos(a)*L,ez=tz+Math.sin(a)*L;ex=Math.max(HX+.5,ex);const e=[ex,y+L*up,ez];
@@ -777,7 +803,7 @@ function shrubs(L){SHT=SHT||mkSHT();if(!L.length)return;const q=new T.Object3D()
 }
 // ---- first floor (measured inside): floor at H0, ceiling 234, inner walls 11 ----
 // drawing: right = street (front), left = garden (rear), top = side wall towards the annex, bottom = party wall
-const fw=(a,b,n,ops)=>wall(F[1],a,b,n,H0,EY,BR,ops);
+const fw=(a,b,n,ops)=>wall(F[1],a,b,n,H0,EY-.25,BR,ops);   // zijgevels net als de voor/achtergevel tot EY-.25: de punt erboven is de topgevel (anders steken de hoekjes door het dak)
 wall(F[1],[0,0],[HX,0],[0,-1],H0,EY-.25,BR,[OP(F[1],1.225,1.995,H0+.745,H0+2.135,'slaap',{mull:0,rv:RVW,sm:RVW},'V2'),OP(F[1],4.275,1.595,H0+1.535,H0+2.12,'bad',{rv:RVW,sm:RVW},'V1')]);
 fw([HX,0],[HX,-HD],[-1,0]);fw([0,0],[0,-HD],[1,0]);
 wall(F[1],[0,-HD],[HX,-HD],[0,1],H0,EY-.25,BR,[OP(F[1],.94,1.99,H0+.745,H0+2.12,'slaap2',{mull:0,rv:RVW,sm:RVW},'V3'),OP(F[1],4.085,1.785,H0+.745,H0+2.12,'kast',{mull:0,rv:RVW,sm:RVW},'V4')]);
@@ -2347,4 +2373,43 @@ setTimeout(()=>{f1Load().catch(()=>{});},4000);setInterval(()=>{f1Load().catch((
   const gp=r.raceName.replace(' Grand Prix','').replace('Grand Prix ',''),dag=f1Fmt(nx.t,{day:'numeric',month:'numeric'}),vd=f1Fmt(new Date(),{day:'numeric',month:'numeric'}),
     mo=f1Fmt(new Date(now+864e5),{day:'numeric',month:'numeric'}),tm=f1Fmt(nx.t,{hour:'2-digit',minute:'2-digit'});
   o.push(['',nx.t<=now?'🔴 F1 '+gp+': '+nx.n+' is bezig!':'🏎️ F1 '+gp+': '+nx.n+' '+(dag===vd?'vandaag':dag===mo?'morgen':f1Fmt(nx.t,{weekday:'long'}))+' '+tm])}catch(e){}return o}}
+
+
+// ===================== OMGEVING: mist-rand + het echte weer (Open-Meteo) =====================
+// test: index.html?weer=zon | half | bewolkt | mist | regen | onweer | sneeuw
+{const NACHT=0x0b1018,PRE={zon:[0xcfe0ea,1,8,38],half:[0xd6dee2,.85,6,34],bewolkt:[0xbcc4c9,.55,5,30],mist:[0xc8cdcf,.45,-3,15],regen:[0xa7b0b6,.45,3,26],onweer:[0x8e979e,.35,2,24],sneeuw:[0xe6eaee,.6,3,26]};
+ const WE={code:null,cc:0,r:0,s:0,w:0,wd:0,force:new URLSearchParams(location.search).get('weer')};
+ const type=()=>{const f=WE.force;if(f&&PRE[f])return f;const c=WE.code;if(c==null)return 'half';if([95,96,99].includes(c))return 'onweer';
+   if((c>=71&&c<=77)||c===85||c===86)return 'sneeuw';if((c>=51&&c<=67)||(c>=80&&c<=82))return 'regen';if(c===45||c===48)return 'mist';if(c===3||WE.cc>85)return 'bewolkt';if(c<=1)return 'zon';return 'half'};
+ async function load(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.63&longitude=4.75&current=weather_code,cloud_cover,precipitation,rain,showers,snowfall,wind_speed_10m,wind_direction_10m&timezone=Europe%2FAmsterdam');
+   const c=(await r.json()).current;Object.assign(WE,{code:c.weather_code,cc:c.cloud_cover||0,r:(c.rain||0)+(c.showers||0),s:c.snowfall||0,w:c.wind_speed_10m||0,wd:c.wind_direction_10m||0})}catch(e){}setTimeout(load,15*60e3)}
+ load();
+ S.fog=new T.Fog(PRE.half[0],40,70);
+ // regen (streepjes) en sneeuw (vlokjes) in een blok rond het huis
+ const NR=2600,NS=1600,BX=18,TOP=16,cx=6.2,cz=-8;
+ const rp=new Float32Array(NR*6),sp=new Float32Array(NS*3);
+ for(let i=0;i<NR;i++){const x=cx+(Math.random()*2-1)*BX,y=Math.random()*TOP,z=cz+(Math.random()*2-1)*BX;rp.set([x,y,z,x,y+.35,z],i*6)}
+ for(let i=0;i<NS;i++)sp.set([cx+(Math.random()*2-1)*BX,Math.random()*TOP,cz+(Math.random()*2-1)*BX],i*3);
+ const RG=new T.BufferGeometry();RG.setAttribute('position',new T.BufferAttribute(rp,3));const RL=new T.LineSegments(RG,new T.LineBasicMaterial({color:0xa9bccb,transparent:true,opacity:.5}));RL.frustumCulled=false;RL.visible=false;S.add(RL);
+ const SG2=new T.BufferGeometry();SG2.setAttribute('position',new T.BufferAttribute(sp,3));const SP=new T.Points(SG2,new T.PointsMaterial({color:0xffffff,size:.09,transparent:true,opacity:.9}));SP.frustumCulled=false;SP.visible=false;S.add(SP);
+ let cur=null,wasNight=null,flash=0,nextFlash=0,last=performance.now();
+ function apply2(){const t=type(),p=PRE[t];if(t===cur&&night===wasNight)return;cur=t;wasNight=night;
+   const c=night?NACHT:p[0];S.background.set(c);S.fog.color.set(c);
+   if(!night){sun.intensity=.95*p[1];hemi.intensity=.8*(.65+.35*p[1])}
+   RL.visible=t==='regen'||t==='onweer';SP.visible=t==='sneeuw';
+   const hoeveel=t==='sneeuw'?Math.min(1,.35+WE.s*.6):Math.min(1,.3+WE.r*.35)+(t==='onweer'?.3:0)+(WE.force?.4:0);
+   RG.setDrawRange(0,Math.round(NR*Math.min(1,hoeveel))*2);SG2.setDrawRange(0,Math.round(NS*Math.min(1,hoeveel)))}
+ document.getElementById('nt').addEventListener('click',()=>setTimeout(()=>{wasNight=null;apply2()},0));
+ (function loop(){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+   try{apply2();const p=PRE[cur]||PRE.half;
+     if(inside){S.fog.near=25;S.fog.far=80}else{S.fog.near=ds+p[2];S.fog.far=ds+p[3]}
+     const wr=(WE.wd||0)*Math.PI/180,ws=Math.min(1.2,(WE.w||0)/30),wx=-Math.sin(wr)*ws,wz=-Math.cos(wr)*ws;
+     if(RL.visible){const v=14*dt;for(let i=0;i<NR;i++){const k=i*6;rp[k+1]-=v;rp[k+4]-=v;rp[k]+=wx*v;rp[k+3]+=wx*v;rp[k+2]+=wz*v;rp[k+5]+=wz*v;
+         if(rp[k+1]<-.1){const x=cx+(Math.random()*2-1)*BX,z=cz+(Math.random()*2-1)*BX;rp.set([x,TOP,z,x-wx*.35,TOP+.35,z-wz*.35],k)}}RG.attributes.position.needsUpdate=true}
+     if(SP.visible){const t2=now/1000;for(let i=0;i<NS;i++){const k=i*3;sp[k+1]-=1.1*dt;sp[k]+=(Math.sin(t2+i)*.25+wx*.8)*dt;sp[k+2]+=(Math.cos(t2*.8+i)*.25+wz*.8)*dt;
+         if(sp[k+1]<-.05){sp[k]=cx+(Math.random()*2-1)*BX;sp[k+1]=TOP;sp[k+2]=cz+(Math.random()*2-1)*BX}}SG2.attributes.position.needsUpdate=true}
+     // onweer: af en toe een bliksemflits
+     if(cur==='onweer'){if(!flash&&now>nextFlash){flash=now;S.background.set(0xe8ecf5);hemi.intensity+=1.2}
+       if(flash&&now-flash>130){flash=0;nextFlash=now+5000+Math.random()*12000;hemi.intensity=Math.max(.2,hemi.intensity-1.2);S.background.set(night?NACHT:PRE.onweer[0])}}
+   }catch(e){}requestAnimationFrame(loop)})()}
 </script></body></html>
