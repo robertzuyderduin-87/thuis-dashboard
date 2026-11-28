@@ -1658,8 +1658,8 @@ const nwWhen=t=>{if(!t)return 'nog niet';const d=new Date(t),n=new Date(),y=new 
 #vlp small{color:#5a6964}`;document.head.appendChild(st)}
 
 // ---- apparaten in de juiste ruimte (x2: de gewone Homey-ronde laat ze met rust, wij werken ze zelf bij)
-[['0|Gang','Beweging gang','c7fb8485-ab02-4bed-bae3-ac36ca5494dd'],['1|Overloop','Beweging overloop','d72586cd-1de3-4034-a7b7-231e1d31a809'],
- ['2|Overloop zolder','Beweging overloop zolder','53d57af1-b710-4b62-8487-c4352f8b1b4e']].forEach(([k,n,id])=>{const d={n,n0:n,t:'pir',v:'Rustig',x2:1,id,lastMo:0};NW.pir.push(d);if(ZM[k])ZM[k].dev.push(d)});
+[['0|Gang','Beweging gang','53d57af1-b710-4b62-8487-c4352f8b1b4e'],['1|Overloop','Beweging overloop','d72586cd-1de3-4034-a7b7-231e1d31a809'],
+ ['2|Overloop zolder','Beweging overloop zolder','859363df-2250-482d-866a-d13444dc25aa']].forEach(([k,n,id])=>{const d={n,n0:n,t:'pir',v:'Rustig',x2:1,id,lastMo:0};NW.pir.push(d);if(ZM[k])ZM[k].dev.push(d)});
 {const r=ZM['0|Voortuin'];if(r&&!r.dev.some(d=>d.n==='Deurbel')){const d={n:'Deurbel',n0:'Deurbel',t:'cam',f:0,p:[5.5,1.35,.16],v:'Live beeld',x2:1};r.dev.push(d);
   try{const s=new T.Sprite(new T.SpriteMaterial({map:camTex,depthTest:false}));s.position.set(d.p[0],d.p[1]+.3,d.p[2]);s.scale.set(1,1,1);s.renderOrder=10;s.userData.cam=d;S.add(s);CAMS.push(s);s.visible=lvl===0}catch(e){}}}
 if(EX.Voortuin)EX.Voortuin.bell=0;
@@ -1692,7 +1692,7 @@ const vlP=document.createElement('div');vlP.id='vlp';vlP.hidden=true;document.bo
 async function vlRun(a){if(!LV.ok){toast('⚠️ Niet verbonden met Homey');return null}try{const r=await hsRun(VL_JS,JSON.stringify(a));const j=JSON.parse(r||'{}');if(j.o)NW.vlT=j;return j}catch(e){toast('⚠️ Verkeerslicht: '+e.message);return null}}
 function vlDraw(){if(vlP.hidden)return;const s=vlState(),T0=NW.vlT||{o:'06:00',g:'07:00'};
   const keep=vlP._dirty&&vlP.querySelector('[data-vt=o]')?{o:vlP.querySelector('[data-vt=o]').value,g:vlP.querySelector('[data-vt=g]').value}:null;
-  vlP.innerHTML='<div class="bx"><h2>🚦 Verkeerslicht</h2><small>Overloop zolder · rood om 20:00</small><div class="st"><span class="dot" style="background:'+s.c+';color:'+s.c+'"></span><b>'+esc(s.t)+'</b></div>'+
+  vlP.innerHTML='<div class="bx"><h2>🚦 Verkeerslicht</h2><small>Overloop zolder · rood om 19:30</small><div class="st"><span class="dot" style="background:'+s.c+';color:'+s.c+'"></span><b>'+esc(s.t)+'</b></div>'+
     '<div class="kn">'+[['rood','🔴 Rood'],['oranje','🟠 Oranje'],['groen','🟢 Groen'],['uit','⚫ Uit']].map(([k,t])=>'<button data-va="'+k+'" class="'+(s.k===k?'on':'')+'">'+t+'</button>').join('')+'</div>'+
     '<h3>Tijden</h3><div class="tj"><span>🟠 Oranje om</span><input type="time" data-vt="o" value="'+(keep?keep.o:T0.o)+'"><span>🟢 Groen om</span><input type="time" data-vt="g" value="'+(keep?keep.g:T0.g)+'"></div>'+
     '<button class="sv">Tijden opslaan</button><button class="x">Sluiten</button></div>';
@@ -1754,6 +1754,28 @@ function nwUpd(){if(!LV.ok)return;let ch=false;
 setInterval(async()=>{if(!LV.ok||document.hidden||NW.busy)return;NW.busy=1;
   try{const r=await fetch(lvBase()+'/api/manager/devices/device/'+NW.dbId,{headers:lvH(),cache:'no-store'});if(r.ok){const h=await r.json();const i=LV.all.findIndex(x=>x.id===NW.dbId);if(i>=0)LV.all[i]=h;else LV.all.push(h);nwUpd()}}catch(e){}NW.busy=0},1500);
 
+
+// ===================== 🏖️ VAKANTIEMODUS (chip bovenin + sheet) =====================
+const VK={id:'c094a67e-585a-4c1b-93d0-e649be865143',on:null,busy:0};
+{const st=document.createElement('style');st.textContent=`.chip.vk.on{background:#f39c12!important;color:#14201c}.vkgo{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px;background:#f39c12;color:#14201c;margin-top:12px}.vkgo.off{background:#1f7a5c;color:#fff}`;document.head.appendChild(st)}
+const vkB=document.createElement('button');vkB.className='chip vk';vkB.id='vkBtn';vkB.textContent='🏖️';vkB.setAttribute('aria-label','Vakantiemodus');
+{const hk=document.getElementById('henk');vkB.style.cssText='position:fixed;z-index:6;box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff';document.body.appendChild(vkB);
+ const pos=()=>{try{const r=hk.getBoundingClientRect();if(!r.width||getComputedStyle(hk).display==='none'){vkB.style.top='66px';vkB.style.left='14px';return}vkB.style.top=r.top+'px';vkB.style.left=(r.right+8)+'px';vkB.style.height=r.height+'px';vkB.style.boxSizing='border-box'}catch(e){}};
+ pos();addEventListener('resize',pos);try{new ResizeObserver(pos).observe(hk)}catch(e){setInterval(pos,2000)}
+ const zm=()=>{vkB.style.display=document.body.classList.contains('zoomed')?'none':''};new MutationObserver(zm).observe(document.body,{attributes:true,attributeFilter:['class']});zm()}
+function vkChip(){vkB.classList.toggle('on',!!VK.on);vkB.textContent=VK.on?'🏖️ Vakantie':'🏖️';vkB.setAttribute('aria-pressed',VK.on?'true':'false')}
+function vkSheet(){sel=null;document.body.classList.add('zoomed');$('#back').hidden=false;const on=VK.on;
+  sIn.innerHTML='<div class="grab"></div><div class="shh"><h2>🏖️ Vakantiemodus</h2></div>'+
+  '<div class="rw"><div class="l"><b>Status</b><small>'+(on==null?'ophalen…':on?'Lampen binnen leiden hun eigen leven, radiatoren op vorst':'Gewone automatiek actief')+'</small></div><span class="pill '+(on?'bad':'ok')+'">'+(on==null?'…':on?'AAN':'UIT')+'</span></div>'+
+  '<div class="rw"><div class="l"><small>Aan = gewone binnen-flows tijdelijk uit, radiatoren (niet de vloerverwarming) naar vorst, en elke avond gaan de lampen binnen anders aan en uit. Buitenverlichting werkt gewoon door.</small></div></div>'+
+  (on==null||!LV.ok?'':'<button class="vkgo'+(on?' off':'')+'" id="vkGo">'+(on?'🏠 We zijn thuis, zet hem UIT':'🏖️ Zet vakantiemodus AAN')+'</button>');
+  const g=document.getElementById('vkGo');if(g)g.onclick=()=>vkSet(!on);sheet.classList.add('open')}
+async function vkGet(){if(!LV.ok||Date.now()<VK.busy)return;try{const s=await hsRun("const v=await Homey.logic.getVariable({id:args[0]});return v.value?'1':'0'",VK.id);if(s!=null){VK.on=s==='1';vkChip()}}catch(e){console.warn('vakantie',e)}}
+async function vkSet(v){VK.busy=Date.now()+15e3;VK.on=v;vkChip();vkSheet();toast(v?'🏖️ Vakantiemodus gaat aan…':'🏠 Vakantiemodus gaat uit…');
+  try{await hsRun("const a=JSON.parse(args[0]);await Homey.logic.updateVariable({id:a.id,variable:{value:a.v}});return 'ok'",JSON.stringify({id:VK.id,v}));toast(v?'🏖️ Vakantiemodus staat AAN':'🏠 Welkom thuis, vakantiemodus UIT')}
+  catch(e){toast('⚠️ Lukte niet: '+e.message);VK.busy=0;vkGet()}}
+vkB.onclick=()=>{vkSheet();vkGet().then(()=>{if(sIn.querySelector('#vkGo')||sIn.textContent.includes('Vakantiemodus'))vkSheet()})};
+(function vkLoop(){vkGet();setTimeout(vkLoop,LV.ok?60e3:15e3)})();
 </script>
 
 </html>

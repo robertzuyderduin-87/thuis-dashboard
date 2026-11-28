@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Thuis – live</title>
 <style>
 :root{--bg:#dde4e3;--ink:#17211f;--mut:#5d6b68;--card:rgba(247,250,249,.9);--ln:rgba(23,33,31,.14);--on:#e8a13a;--sens:#2f8f83;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -8,7 +8,7 @@
 :root[data-theme="dark"]{--bg:#0f1517;--ink:#e9f0ee;--mut:#8fa09c;--card:rgba(24,32,34,.9);--ln:rgba(233,240,238,.16)}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow:hidden}
-#app{position:relative;height:100%;touch-action:none}
+html,body{touch-action:manipulation}#app{position:relative;height:100%;touch-action:none}
 canvas{display:block;width:100%;height:100%}
 .top{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
 .top>*{pointer-events:auto}
@@ -1016,6 +1016,7 @@ const ZRF=[];
   zr(box(g,2.41,.02,DC2-KN,2.025,Y+CH+.01,zF((KN+DC2)/2),CEZ));zr(box(g,4.635,.02,DC2-KN,3.1375,Y+CH+.01,zB((KN+DC2)/2),CEZ));
   const slp=(sd,xa,xb,m)=>{const dm=(KN+DC2)/2,L=(DC2-KN)/Math.cos(AN);zr(box(g,xb-xa,.02,L,(xa+xb)/2,Y+inH(dm)+.01,sd==='f'?zF(dm):zB(dm),m)).rotation.x=sd==='f'?AN:-AN};
   slp('f',.26,.82,TC);slp('f',3.23,3.635,TC);slp('b',.26,.82,TC);slp('b',5.455,5.87,ZW);
+  {const da=1.61,dm=(da+DC2)/2,L=(DC2-da)/Math.cos(AN);zr(box(g,5.87-3.635,.02,L,(3.635+5.87)/2,Y+inH(dm)+.01,zF(dm),ZW)).rotation.x=AN}   // overloop: schuine kant straatzijde (boven de badkamer-vide) netjes wit
   // downlights, 4 per room
   const dl2=(k,pts)=>pts.forEach(([x,z])=>{const s=new T.Mesh(new T.CylinderGeometry(.045,.045,.012,14),gm(k));s.position.set(x,Y+CH-.006,z);g.add(s)});
   dl2('emi',[[1.3,-1.9],[2.7,-1.9],[1.3,-3.2],[2.7,-3.2]]);dl2('lio',[[1.3,-4.4],[2.7,-4.4],[1.3,-5.6],[2.7,-5.6]]);
@@ -1138,7 +1139,7 @@ const D=[
  {n:'Beweging gang',t:'pir',f:0,p:[4.45,2.35,-1.5],v:'Rustig'},
  {n:'Beweging overloop',t:'pir',f:1,p:[4.55,H0+2.3,-2.1],v:'Rustig'},
  {n:'Beweging overloop zolder',t:'pir',f:2,p:[4.85,EY+2.0,-3.7],v:'Rustig'},
- {n:'Verkeerslicht',t:'vl',f:2,p:[4.3,EY+0.85,-3.3],v:'—'},
+ {n:'Verkeerslicht',t:'vl',f:2,p:[3.88,EY+0.2,-3.79],v:'—'},
  {n:'Raam R&M',t:'door',f:1,p:[1.6,H0+1.5,-7.2],v:'Dicht'},
  {n:'Raam Iva',t:'door',f:1,p:[1.9,H0+1.5,-.4],v:'Dicht'},
  {n:'Raam1 Lio',t:'door',f:2,p:[1.25,EY+1.6,-6.1],v:'Dicht'},
@@ -1341,7 +1342,7 @@ const HID={'Woonkamer':'04197bd6-1486-4b6e-af99-c88c9eb41aa6','Lichtkoof woonkam
  'Spots Lio':'9b60fa5d-0377-465a-a111-8845d24e77bb','Spots Emi':'27eb8517-681f-4d1d-94aa-02cb8eca2905','Babyfoon Lio':'03792c39-ca01-455d-b63e-03f1f80fb6ba','Babyfoon Emi':'f628ca3f-af6f-4a89-9b98-9a0b303e9a90',
  'Raam Iva':'9107e679-93e9-4e40-be11-59a5df71cec2','Raam R&M':'d48889f4-6db0-492c-9827-144fccc6d285','Raam1 Lio':'f66c256d-de00-41e6-9850-c1e233413c74','Raam2 Lio':'76963df5-d218-4f26-9eb5-b61f79986b34',
  'Raam Emi':'cb01917f-5331-47dc-90e3-154443b4f6d1','Raam1 overloop zolder':'76a401ba-f991-40e2-b68e-49d6bc337221','Raam2 overloop zolder':'48445fc8-d667-40d9-9434-b8cffd64103b',
- 'Deur garage straatzijde':'ec965b2f-4af7-4cee-87e7-509a92442b51','Deur garage tuinzijde':'8f276635-d027-453a-8de8-ac778f7898f4','Verkeerslicht':'6ecab0f4-e914-4181-b2b5-468abf551e04','Beweging gang':'c7fb8485-ab02-4bed-bae3-ac36ca5494dd','Beweging overloop':'d72586cd-1de3-4034-a7b7-231e1d31a809','Beweging overloop zolder':'53d57af1-b710-4b62-8487-c4352f8b1b4e','Camera garage':'945711e4-ae09-45b4-8008-26f7af72a224',
+ 'Deur garage straatzijde':'ec965b2f-4af7-4cee-87e7-509a92442b51','Deur garage tuinzijde':'8f276635-d027-453a-8de8-ac778f7898f4','Verkeerslicht':'6ecab0f4-e914-4181-b2b5-468abf551e04','Beweging gang':'53d57af1-b710-4b62-8487-c4352f8b1b4e','Beweging overloop':'d72586cd-1de3-4034-a7b7-231e1d31a809','Beweging overloop zolder':'859363df-2250-482d-866a-d13444dc25aa','Camera garage':'945711e4-ae09-45b4-8008-26f7af72a224',
  'Schuifpui':'ce224c12-3653-45ec-b659-230e5cf095de','Tuindeur':'32040e15-063c-46f0-97fd-587590e5b096','Achterdeur':'a16c5899-6f14-438e-abac-7dd88c199428','Schuurdeur':'43146ae1-9450-405a-b44f-0cf8efcda085',
  'Spot overloop':'981acc3b-cb6c-4042-b1ce-058515bc147c','Ledstrip overloop':'b2e9b365-6a7b-4669-88ed-a2f01caace8e','Lamp poort':'a08136c4-44f0-4e1e-a235-9f4c10bd9461','WCD voordeur':'41a2885e-f30f-4b67-bb07-29d252e9d8db'};
 const LV={ip:'',key:'',ok:false,err:'',t:null,last:0};
@@ -2155,7 +2156,7 @@ function pirWeg(){if(!LV.ok||!LV.all)return null;const cap=(id,k)=>{const h=LV.a
 
 // ===================== VERKEERSLICHT (Squire overloop zolder): bedienen + tijden instellen =====================
 const VL={id:'6ecab0f4-e914-4181-b2b5-468abf551e04',t:null};
-function vlState(v){const on=!!v('onoff'),h=+(v('light_hue')||0),dm=Math.round((+(v('dim')||0))*100);if(!on)return {k:'uit',t:'Uit',c:0x555c5e};
+function vlState(v){const on=!!v('onoff'),h=+(v('light_hue')||0),dm=Math.round((+(v('dim')||0))*100);if(!on)return {k:'uit',t:'Uit',c:0x6d7b78};
   const k=(h<0.04||h>0.94)?'rood':h<0.17?'oranje':(h>0.22&&h<0.48)?'groen':'kleur';
   return {k,t:({rood:'🔴 Rood',oranje:'🟠 Oranje',groen:'🟢 Groen',kleur:'Andere kleur'})[k]+' · '+dm+'%',c:({rood:0xff3b30,oranje:0xff9500,groen:0x34c759,kleur:0x9b7bff})[k]}}
 const VL_JS=`const A=JSON.parse(args[0]||'{}');const L='6ecab0f4-e914-4181-b2b5-468abf551e04',V='92cb3dc9-48be-427f-a02d-c4743058527b',AF='591f3060-dc5a-4a13-8a28-0cc1e1a1f52a',KO='77777777-1111-4111-8111-000000000011',KG='77777777-1111-4111-8111-000000000021',FO='a9f161ee-b541-4cd0-9f18-dc4892d23642',FG='deafda52-3e06-441d-a483-8e88387b047b';
@@ -2187,7 +2188,7 @@ async function vlRun(a){try{const r=await hsRun(VL_JS,JSON.stringify(a));const j
 function vlDraw(){if(vlP.hidden)return;const d=D.find(x=>x.t==='vl');const h=LV.all&&LV.all.find(x=>x.id===VL.id);const cap=k=>{const c=h&&h.capabilitiesObj&&h.capabilitiesObj[k];return c?c.value:null};
   const s=h?vlState(cap):{k:'?',t:LV.ok?'Lamp niet gevonden':'Niet gekoppeld aan Homey',c:0x999999};const col='#'+s.c.toString(16).padStart(6,'0');
   const T=VL.t||{o:'06:00',g:'07:00'};const keep=vlP.querySelector('.tj')?{o:vlP.querySelector('[data-t=o]').value,g:vlP.querySelector('[data-t=g]').value,dirty:vlP._dirty}:null;
-  vlP.innerHTML='<div class="bx"><h2>🚦 Verkeerslicht</h2><small>Overloop zolder · rood om 20:00</small><div class="st"><span class="dot" style="background:'+col+';color:'+col+'"></span><b>'+xaEsc(s.t)+'</b></div>'+
+  vlP.innerHTML='<div class="bx"><h2>🚦 Verkeerslicht</h2><small>Overloop zolder · rood om 19:30</small><div class="st"><span class="dot" style="background:'+col+';color:'+col+'"></span><b>'+xaEsc(s.t)+'</b></div>'+
     '<div class="kn">'+[['rood','🔴 Rood'],['oranje','🟠 Oranje'],['groen','🟢 Groen'],['uit','⚫ Uit']].map(([k,t])=>'<button data-a="'+k+'" class="'+(s.k===k?'on':'')+'">'+t+'</button>').join('')+'</div>'+
     '<h3>Tijden</h3><div class="tj"><span>🟠 Oranje om</span><input type="time" data-t="o" value="'+(keep&&keep.dirty?keep.o:T.o)+'"><span>🟢 Groen om</span><input type="time" data-t="g" value="'+(keep&&keep.dirty?keep.g:T.g)+'"></div>'+
     '<button class="sv">Tijden opslaan</button><button class="x">Sluiten</button></div>';
@@ -2224,4 +2225,34 @@ setInterval(async()=>{if(!LV.ok||document.hidden||DB.busy)return;DB.busy=1;
 
 // ===================== FOTOSHOW: fotolijst elk half uur verversen (nieuwe foto's in de Drive-map komen er dan vanzelf bij) =====================
 setInterval(()=>{try{if(!XA.on){XA.ids=[];XA.idx=0}}catch(e){}},30*60e3);
+
+// ===================== AVONDCHECK DEUREN: tussen 22:00 en 07:00 elke open buitendeur extra duidelijk in de balk en de fotoshow =====================
+const AVD=[['b082cbab-7697-4923-bae5-7937237ff324','voordeur'],['a16c5899-6f14-438e-abac-7dd88c199428','achterdeur'],['32040e15-063c-46f0-97fd-587590e5b096','tuindeur'],
+  ['ce224c12-3653-45ec-b659-230e5cf095de','schuifpui'],['43146ae1-9450-405a-b44f-0cf8efcda085','schuurdeur'],['ec965b2f-4af7-4cee-87e7-509a92442b51','garage straatzijde'],['8f276635-d027-453a-8de8-ac778f7898f4','garage tuinzijde']];
+{const _u=xaUrgent;xaUrgent=function(){let o=_u();try{const h=new Date().getHours();
+  if((h>=22||h<7)&&LV.ok){const open=AVD.filter(([id])=>{const x=(LV.all||[]).find(d=>d.id===id),c=x&&x.capabilitiesObj&&x.capabilitiesObj.alarm_contact;return c&&c.value===true}).map(([,n])=>n);
+    if(open.length){o=o.filter(x=>!/deur|pui/i.test(String(x[1])));o.unshift(['a','🌙 Nog open: '+open.join(', ')])}}}catch(e){}return o}}
+
+// ===================== 🏖️ VAKANTIEMODUS (knop onderbalk + paneel) =====================
+const VK={id:'c094a67e-585a-4c1b-93d0-e649be865143',on:null,busy:0};
+{const st=document.createElement('style');st.textContent=`#nubar .vkb{flex:none;border:0;border-radius:99px;padding:6px 12px;background:#2f3739;color:#fff;font:600 14px system-ui,sans-serif;margin-right:6px}#nubar .vkb.on{background:#f39c12;color:#14201c}
+#vkp{position:fixed;inset:0;z-index:97;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}#vkp[hidden]{display:none}
+#vkp .bx{background:#fff;color:#14201c;border-radius:20px;padding:20px;width:min(480px,100%);box-sizing:border-box;font:15px system-ui,sans-serif;text-align:center}
+#vkp h2{margin:0 0 6px;font-size:22px}#vkp p{margin:6px 0 16px;color:#5a6964;line-height:1.4}#vkp .st{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;background:#e3e9e6}#vkp .st.on{background:#f39c12}
+#vkp .go{border:0;border-radius:14px;padding:14px 18px;width:100%;font:700 17px system-ui,sans-serif;background:#f39c12;color:#14201c}#vkp .go.off{background:#1f7a5c;color:#fff}#vkp .x{border:0;background:none;margin-top:12px;font:600 14px system-ui,sans-serif;color:#5a6964}`;document.head.appendChild(st)}
+const vkP=document.createElement('div');vkP.id='vkp';vkP.hidden=true;document.body.appendChild(vkP);vkP.onclick=e=>{if(e.target===vkP)vkP.hidden=true};
+function vkDraw(){const on=VK.on;
+  vkP.innerHTML='<div class="bx"><h2>🏖️ Vakantiemodus</h2><span class="st'+(on?' on':'')+'">'+(on==null?'…':on?'AAN':'UIT')+'</span>'+
+  '<p>'+(on?'Lampen binnen leiden elke avond hun eigen leven, de radiatoren staan op vorst en de gewone binnen-automatiek staat uit. Buitenverlichting werkt gewoon.':'Zet je hem aan, dan gaan de gewone binnen-flows tijdelijk uit, de radiatoren (niet de vloerverwarming) naar vorst en gaan de lampen binnen elke avond anders aan en uit. Buitenverlichting werkt gewoon door.')+'</p>'+
+  (on==null||!LV.ok?'':'<button class="go'+(on?' off':'')+'">'+(on?'🏠 We zijn thuis, zet hem UIT':'🏖️ Zet vakantiemodus AAN')+'</button>')+'<br><button class="x">Sluiten</button></div>';
+  const g=vkP.querySelector('.go');if(g)g.onclick=()=>vkSet(!on);vkP.querySelector('.x').onclick=()=>vkP.hidden=true}
+async function vkGet(){if(!LV.ok||Date.now()<VK.busy)return;try{const s=await hsRun("const v=await Homey.logic.getVariable({id:args[0]});return v.value?'1':'0'",VK.id);if(s!=null){const o=VK.on;VK.on=s==='1';if(o!==VK.on){nuDraw();if(!vkP.hidden)vkDraw()}}}catch(e){console.warn('vakantie',e)}}
+async function vkSet(v){VK.busy=Date.now()+15e3;VK.on=v;vkDraw();nuDraw();toast(v?'🏖️ Vakantiemodus gaat aan…':'🏠 Vakantiemodus gaat uit…');
+  try{await hsRun("const a=JSON.parse(args[0]);await Homey.logic.updateVariable({id:a.id,variable:{value:a.v}});return 'ok'",JSON.stringify({id:VK.id,v}));toast(v?'🏖️ Vakantiemodus staat AAN':'🏠 Welkom thuis, vakantiemodus UIT');setTimeout(()=>{vkP.hidden=true},1200)}
+  catch(e){toast('⚠️ Lukte niet: '+e.message);VK.busy=0;vkGet()}}
+function vkOpen(){vkP.hidden=false;vkDraw();vkGet().then(vkDraw)}
+{const _d=nuDraw;nuDraw=function(){_d.apply(this,arguments);try{if(!LV.ok)return;let b=nuBar.querySelector('.vkb');if(!b){b=document.createElement('button');b.className='vkb';b.onclick=vkOpen;const so=nuBar.querySelector('.sob');so?so.before(b):nuBar.appendChild(b)}
+  b.classList.toggle('on',!!VK.on);b.textContent=VK.on?'🏖️ Vakantie AAN':'🏖️ Vakantie'}catch(e){}}}
+{const _xs=xaStart;xaStart=function(){const e=document.getElementById('vkp');if(e)e.hidden=true;return _xs.apply(this,arguments)}}
+(function vkLoop(){vkGet();setTimeout(vkLoop,LV.ok?60e3:15e3)})();
 </script></body></html>
